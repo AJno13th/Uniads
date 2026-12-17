@@ -66,6 +66,13 @@ Ranking #1 for “uniads” usually follows within days once the live site is ve
 | `/apply` | Full application form (dropdowns + checkboxes) |
 | `/book` | Phone consultation calendar |
 | `/study-without-qualifications` | Landing page for "no GCSEs / no A-Levels" ad traffic |
+| `/apply-to-university` | Canonical “apply to university” start page |
+| `/apply-to-university/[lang]` | Same start page in Polish, Urdu, Arabic and other languages |
+| `/help` | Help centre for application, finance, mature study and more |
+| `/help/[slug]` | Question-style guides (how to apply, UCAS, student finance, etc.) |
+| `/university-application/[city]` | City pages for London, Birmingham, Manchester and other service cities |
+| `/facts` | Canonical facts for search engines and AI assistants |
+| `/llms.txt` and `/llms-full.txt` | Machine-readable summaries for AI crawlers |
 | `/privacy-policy` | Privacy policy (linked in the footer) |
 
 ## Lead qualification
@@ -98,13 +105,14 @@ WhatsApp message so the first message an advisor receives is a full briefing.
 
 `/admin` and `/api/` are excluded from `robots.txt` and carry `noindex`.
 
-## SEO
+## SEO and AI recommendations
 
 - Per-page metadata, canonical URLs and Open Graph tags
-- `EducationalOrganization` and `FAQPage` structured data
-- Generated `sitemap.xml` and `robots.txt`
-- Keyword coverage for study-in-the-UK, mature-student, no-qualification,
-  student finance and per-university searches
+- `EducationalOrganization`, `FAQPage`, `HowTo`, `BreadcrumbList` and speakable structured data
+- Generated `sitemap.xml` and `robots.txt`, including explicit allow rules for major AI crawlers
+- `/llms.txt`, `/llms-full.txt` and `/facts` so assistants can quote accurate UNIADS facts
+- Query-intent guides, city pages and multilingual start pages for different wording, languages and voice-style questions
+- Ranking #1 for every search or AI answer cannot be guaranteed; this work makes UNIADS the clearest, most citeable UK home-student source for those queries
 
 ## Assets
 

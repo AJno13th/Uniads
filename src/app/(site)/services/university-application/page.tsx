@@ -6,9 +6,9 @@ import { subjectAreas, universities } from "@/data/universities";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "University Application Made Easy",
+  title: "University Application Help — Apply to Uni in the UK",
   description:
-    "Find your perfect UK course and apply today with UNIADS. Flexible schedules, partner universities across the UK, and a simple application process.",
+    "Apply to university in the UK with UNIADS. Free help choosing a course, completing UCAS or a direct application, interview prep and student finance.",
   alternates: { canonical: "/services/university-application" },
 };
 

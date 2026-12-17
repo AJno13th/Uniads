@@ -51,6 +51,21 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/help" className="hover:text-olive">
+                University Application Help
+              </Link>
+            </li>
+            <li>
+              <Link href="/apply-to-university" className="hover:text-olive">
+                Apply to University
+              </Link>
+            </li>
+            <li>
+              <Link href="/facts" className="hover:text-olive">
+                UNIADS Facts
+              </Link>
+            </li>
+            <li>
               <Link href="/privacy-policy" className="hover:text-olive">
                 Privacy Policy
               </Link>
