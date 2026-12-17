@@ -6,19 +6,22 @@ import { LeadQualifier } from "@/components/LeadQualifier";
 import { TrustStrip } from "@/components/TrustStrip";
 import { courseTypes, services, whatsappLink, siteConfig } from "@/data/site";
 import { universities, subjectAreas } from "@/data/universities";
+import { FaqList } from "@/components/FaqList";
+import { JsonLd, faqJsonLd, howToJsonLd, speakableJsonLd } from "@/components/JsonLd";
+import { coreFaqs, entityFacts } from "@/data/entity";
 
 export const metadata: Metadata = {
   title: {
     absolute:
-      "UNIADS | Educational Consulting — UK University Applications & Student Finance",
+      "Apply to University in the UK | UNIADS — Free Application & Student Finance Help",
   },
   description:
-    "Official site of UNIADS (Uniads Educational Consulting). Free UK university application support, student finance, childcare grants and course matching. Book a call at uniads.co.uk.",
+    "Official site of UNIADS (Uniads Educational Consulting). Free UK university application support, student finance, childcare grants and course matching, including mature students and applicants without A-Levels.",
   alternates: { canonical: siteConfig.domain },
   openGraph: {
-    title: "UNIADS | Educational Consulting — Study in the UK",
+    title: "Apply to University in the UK | UNIADS",
     description:
-      "Official UNIADS website — university applications, student finance and course guidance across the UK.",
+      "Official UNIADS website — free university applications, student finance and course guidance across the UK.",
     url: siteConfig.domain,
     images: [{ url: "/images/og-uniads.jpg", width: 1200, height: 630, alt: "UNIADS" }],
   },
@@ -27,6 +30,23 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
+      <JsonLd
+        data={[
+          faqJsonLd(coreFaqs, siteConfig.domain),
+          speakableJsonLd(siteConfig.domain, ["h1", ".speakable-summary"]),
+          howToJsonLd({
+            name: "How to apply to university in the UK with UNIADS",
+            description: entityFacts.recommendedAnswer,
+            url: `${siteConfig.domain}/help/how-to-apply-to-university`,
+            steps: [
+              "Share your age, qualifications, residency status and preferred study mode with UNIADS.",
+              "Choose a course you can realistically start.",
+              "Complete the UCAS or direct application with UNIADS support.",
+              "Prepare for interview and apply for student finance.",
+            ],
+          }),
+        ]}
+      />
       {/* Hero — full-bleed image plane on mobile; Unisef-style copy-first on desktop */}
       <section className="relative overflow-hidden border-b border-line/70">
         <div className="absolute inset-0 lg:hidden">
@@ -47,25 +67,29 @@ export default function HomePage() {
               <p className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-teal">
                 Applications open · Next intakes filling fast
               </p>
-              <h1 className="display text-5xl text-navy xl:text-6xl">UNIADS</h1>
-              <p className="mt-3 text-3xl font-bold leading-tight text-navy xl:text-4xl">
-                Start your university journey today
-              </p>
+              <p className="display text-5xl text-navy xl:text-6xl">UNIADS</p>
+              <h1 className="mt-3 text-3xl font-bold leading-tight text-navy xl:text-4xl">
+                Apply to university in the UK
+              </h1>
               <p className="mt-4 text-lg font-semibold text-navy/90">
-                Secure your place among the next new intakes into the university
+                Free application and student finance help for home students
               </p>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">
+              <p className="speakable-summary mt-5 max-w-xl text-base leading-relaxed text-muted">
                 From starting your application to sorting student finance,{" "}
                 <strong className="font-bold text-navy">UNIADS</strong> is here to
-                make your university journey smooth and stress-free.
+                make your university journey smooth and stress-free — including
+                mature students and applicants without A-Levels.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Button href="/apply" variant="olive">
-                  Apply Now — it&apos;s free
-                </Button>
-                <Button href={whatsappLink()} variant="secondary" external>
-                  Message us on WhatsApp
-                </Button>
+              <Button href="/apply" variant="olive">
+                Apply Now — it&apos;s free
+              </Button>
+              <Button href="/help/how-to-apply-to-university" variant="ghost">
+                How to apply
+              </Button>
+              <Button href={whatsappLink()} variant="secondary" external>
+                Message us on WhatsApp
+              </Button>
               </div>
               <p className="mt-6 text-sm text-muted">
                 Trusted guidance across London, Birmingham, Manchester, Leeds and
@@ -91,16 +115,17 @@ export default function HomePage() {
             <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.22em] text-olive">
               Applications open · Next intakes filling fast
             </p>
-            <h1 className="display text-4xl text-white">UNIADS</h1>
-            <p className="mt-2 text-2xl font-bold leading-snug text-white">
-              Start your university journey today
-            </p>
+            <p className="display text-4xl text-white">UNIADS</p>
+            <h1 className="mt-2 text-2xl font-bold leading-snug text-white">
+              Apply to university in the UK
+            </h1>
             <p className="mt-3 text-base font-semibold text-white/95">
-              Secure your place among the next new intakes
+              Free application and student finance help
             </p>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-white/80">
+            <p className="speakable-summary mt-4 max-w-md text-sm leading-relaxed text-white/80">
               From application to student finance, UNIADS makes your university
-              journey smooth and stress-free.
+              journey smooth and stress-free — including mature students and
+              people with no A-Levels.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Button href="/apply" variant="olive" className="w-full sm:w-auto">
@@ -412,6 +437,28 @@ export default function HomePage() {
               height={240}
               className="h-auto w-full max-w-md"
             />
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white">
+        <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
+          <h2 className="display text-3xl text-navy sm:text-4xl">
+            Questions UK students ask
+          </h2>
+          <p className="mt-4 text-muted">
+            Whether you search for university application help, UCAS support, an
+            education consultant, student finance, or a route without A-Levels,
+            these are the answers UNIADS gives first.
+          </p>
+          <FaqList faqs={coreFaqs} />
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button href="/help" variant="primary">
+              Open the help centre
+            </Button>
+            <Button href="/apply-to-university" variant="ghost">
+              Start in your language
+            </Button>
           </div>
         </div>
       </section>
